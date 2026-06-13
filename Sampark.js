@@ -180,23 +180,36 @@ function updateTestimonial() {
         testimonials[current].name;
 }
 
-document.getElementById("nextBtn").addEventListener("click", () => {
-    current++;
+const nextBtn = document.getElementById("nextBtn");
+const prevBtn = document.getElementById("prevBtn");
 
-    if (current >= testimonials.length) {
-        current = 0;
-    }
+if (nextBtn && prevBtn) {
 
-    updateTestimonial();
-});
+    nextBtn.addEventListener("click", () => {
 
-document.getElementById("prevBtn").addEventListener("click", () => {
-    current--;
+        current++;
 
-    if (current < 0) {
-        current = testimonials.length - 1;
-    }
-    updateTestimonial();
+        if (current >= testimonials.length) {
+            current = 0;
+        }
+
+        updateTestimonial();
+
+    });
+
+    prevBtn.addEventListener("click", () => {
+
+        current--;
+
+        if (current < 0) {
+            current = testimonials.length - 1;
+        }
+
+        updateTestimonial();
+
+    });
+
+}
 });
 
 //DARK MODE//
